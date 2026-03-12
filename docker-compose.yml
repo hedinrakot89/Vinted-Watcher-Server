@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  vinted-watcher:
+    build: .
+    container_name: vinted-watcher
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_CHAT_ID=${ADMIN_CHAT_ID:-0}
+      - VINTED_BASE_URL=${VINTED_BASE_URL:-https://www.vinted.co.uk}
+      - CURRENCY=${CURRENCY:-£}
+      - MIN_INTERVAL=${MIN_INTERVAL:-90}
+      - MAX_INTERVAL=${MAX_INTERVAL:-180}
+      - MAX_WATCHES_PER_USER=${MAX_WATCHES_PER_USER:-10}
+    volumes:
+      - ./data:/app/data
